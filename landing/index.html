@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Shop Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6930c3, #5e60ce, #64dfdf);
+      color: #fff;
+      height: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+    .hero::before {
+      width: 400px;
+      height: 400px;
+      background: #ffffff;
+      top: -100px;
+      left: -100px;
+    }
+    .hero::after {
+      width: 600px;
+      height: 600px;
+      background: #000000;
+      bottom: -200px;
+      right: -200px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      padding: 18px 45px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      background: #1ebe57;
+    }
+    .content {
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 800px;
+      margin: -100px auto 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-content p { font-size: 1rem; }
+      .cta-btn { padding: 15px 30px; font-size: 1rem; }
+      .content { padding: 30px 20px; margin: -60px auto 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="title">Start Your TikTok Shop Journey!</h1>
+      <p id="subtitle">Launch your store with zero upfront cost and reach buyers worldwide. Enjoy an $80 new seller bonus when you register now!</p>
+      <a id="whatsappBtn" class="cta-btn" href="#" target="_blank">Contact via WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="content">
+    <p id="content">
+      Now is the best time to start your cross-border e-commerce journey! TikTok Shop is officially live, and you can launch your own store with zero upfront cost. Source directly from trusted manufacturers, cut out the middleman, and boost your profit margins. No need for bulk inventory—reduce risks while keeping cash flow flexible. Whether you’re going full-time or starting a side hustle, you can easily manage your shop from your phone anytime. Don’t miss this limited-time offer—let short videos take your products to buyers worldwide!
+    </p>
+  </div>
+
+  <script>
+    const phone = "8613800000000"; // 换成你的 WhatsApp 号码
+    const msg = "Hello! I saw your landing page at " + encodeURIComponent(window.location.href) + " and want to know more.";
+    document.getElementById("whatsappBtn").href = `https://wa.me/${phone}?text=${msg}`;
+
+    // 自动语言切换（简单示例）
+    fetch('https://ipapi.co/json/')
+      .then(res => res.json())
+      .then(data => {
+        const country = data.country;
+        let title, subtitle, content, btnText;
+        switch(country) {
+          case 'CN':
+            title = "立即开启你的 TikTok 店铺之旅！";
+            subtitle = "零成本开设店铺，全球买家触手可及。立即注册还可享 $80 奖励！";
+            content = "现在是开始跨境电商的最佳时机！TikTok 商城已正式上线，你可以零成本开设自己的店铺。直接从可信赖的厂家采购，省去中间商，提高利润。无需大量库存——降低风险并保持现金流灵活。无论是全职还是兼职，你都可以随时用手机轻松管理店铺。限时优惠，不容错过！";
+            btnText = "通过 WhatsApp 联系";
+            break;
+          case 'ES':
+            title = "¡Comienza tu tienda TikTok hoy!";
+            subtitle = "Abre tu tienda sin coste y llega a compradores de todo el mundo。Regístrate y recibe $80 de bono！";
+            content = "¡Ahora es el mejor momento para iniciar tu negocio de comercio electrónico internacional！TikTok Shop está en vivo，你可以开设店铺...";
+            btnText = "Contactar por WhatsApp";
+            break;
+          default:
+            title = "Start Your TikTok Shop Journey!";
+            subtitle = "Launch your store with zero upfront cost and reach buyers worldwide. Enjoy an $80 new seller bonus when you register now!";
+            content = "Now is the best time to start your cross-border e-commerce journey！TikTok Shop is officially live...";
+            btnText = "Contact via WhatsApp";
+        }
+        document.getElementById("title").innerText = title;
+        document.getElementById("subtitle").innerText = subtitle;
+        document.getElementById("content").innerText = content;
+        document.getElementById("whatsappBtn").innerText = btnText;
+      })
+      .catch(err => console.error(err));
+  </script>
+
+</body>
+</html>
